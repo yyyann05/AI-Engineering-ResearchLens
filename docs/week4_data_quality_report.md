@@ -157,18 +157,21 @@ The actual Topic 2 requirement IDs should be added after checking `week2_require
 
 ### B4 – Quality-Gate Decision
 
-**[SPACE RESERVED – INSERT B4 RESULTS HERE]**
+Decision: HOLD
 
-This section will record:
+The quality-gate decision for the audited OpenAlex dataset is HOLD for using the collected records and abstracts as real inputs in the Week 5 model evaluation until the applicable data-use and licensing conditions have been verified.
 
-- The selected decision: GO / GO WITH CONDITIONS / HOLD.
-- The exact dataset and development stage covered by the decision.
-- At least two supporting evidence points.
-- At least two priority improvements, including responsibility and timing.
-- Residual risks.
-- Conditions or evidence that will trigger re-review.
+This decision is based on the following evidence:
 
-The quality-gate decision should only be finalised after reviewing the B3 governance evidence and completing the B4 assessment.
+Technical validation results: All 20 inspected records passed V1, which checks that the OpenAlex ID and title are not empty. All 20 records also passed V2, which checks whether the abstract_available field agrees with the actual abstract content. No duplicate OpenAlex IDs were found, and the recorded title, publication year, DOI and reconstructed abstract accuracy checks passed.
+
+Unverified data-use permissions: The OpenAlex API documentation had been reviewed, but the specific applicable data-use and licensing conditions, particularly for the collected abstract content and its use in model evaluation or sharing, had not been verified at the time of the audit. Therefore, permission for the intended downstream use and sharing was recorded as Not Verified (N.V.).
+
+Two priority actions are required before the real dataset can be used for model evaluation. First, verify the applicable OpenAlex data-use terms and the licensing or restrictions associated with the underlying publication content. Second, review the privacy and data-handling requirements and document the approved storage and sharing arrangements.
+
+The remaining risks include incomplete abstract coverage, since 8 out of the 20 records do not contain abstracts, and unverified data freshness because no freshness threshold was defined. These limitations may affect the number and representativeness of records available for summarisation.
+
+The decision should be reviewed again when the applicable data-use and licensing conditions have been checked, privacy and data-handling arrangements have been documented, and the intended model-evaluation inputs have been confirmed as permitted. Until then, the real OpenAlex records should not be used as model-evaluation inputs. Model comparison may proceed using authorised practice or synthetic inputs, with conclusions limited to those inputs.
 
 ---
 
