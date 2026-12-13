@@ -3,7 +3,7 @@
 **Version:** 1 (provisional; mini evaluation executed)  
 **Date:** 12 December 2026  
 **Owner:** Mun Weng Yann 
-**Status:** **PROVISIONAL — synthetic mini evaluation executed 13 December 2026; not a final acceptance**  
+**Status:** **PROVISIONAL — synthetic mini evaluation executed 12 December 2026; not a final acceptance**  
 **Project:** ResearchLens — AI Research Paper Discovery & Summarisation Assistant
 
 > Evidence labels: **Observed** = supported by existing project artefacts or checked model documentation; **Inferred risk** = a plausible consequence, not a measured result; **N.V.** = not verified; **Not Tested** = no execution result is available.
