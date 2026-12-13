@@ -65,8 +65,8 @@ Three candidates for the same English abstract-summarisation task were identifie
 
 | Candidate | Exact model ID | Developer / task | Access path | Licence evidence | Test status |
 |---|---|---|---|---|---|
-| A | `sshleifer/distilbart-cnn-12-6` | DistilBART; text summarisation; English | Download/load pretrained weights locally through Transformers | Model page displays Apache-2.0 | Not Tested in this report |
-| B | `facebook/bart-large-cnn` | Meta/Facebook BART; CNN/DailyMail summarisation; English | Download/load pretrained weights locally through Transformers | Model page displays MIT | Not Tested in this report |
+| A | `sshleifer/distilbart-cnn-12-6` | DistilBART; text summarisation; English | Download/load pretrained weights locally through Transformers | Model page displays Apache-2.0 | Tested in this report |
+| B | `facebook/bart-large-cnn` | Meta/Facebook BART; CNN/DailyMail summarisation; English | Download/load pretrained weights locally through Transformers | Model page displays MIT | Tested in this report |
 | C | `google/pegasus-cnn_dailymail` | Google PEGASUS; CNN/DailyMail summarisation; English | Download/load pretrained weights locally through Transformers | Licence was not clearly established from the checked model-page evidence; N.V. pending verification | Not Tested in this report |
 
 Official model documentation:
