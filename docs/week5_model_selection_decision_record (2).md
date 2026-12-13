@@ -1,16 +1,16 @@
-# ResearchLens AI — Model Selection Decision Record (MSDR)
+# ResearchLens — Model Selection Decision Record (MSDR)
 
-**Version:** 0.2 (provisional; mini evaluation executed)  
-**Date:** 13 December 2026  
-**Owner:** Student project owner  
+**Version:** 1 (provisional; mini evaluation executed)  
+**Date:** 12 December 2026  
+**Owner:** Mun Weng Yann 
 **Status:** **PROVISIONAL — synthetic mini evaluation executed 13 December 2026; not a final acceptance**  
-**Project:** ResearchLens AI — AI Research Paper Discovery & Summarisation Assistant
+**Project:** ResearchLens — AI Research Paper Discovery & Summarisation Assistant
 
 > Evidence labels: **Observed** = supported by existing project artefacts or checked model documentation; **Inferred risk** = a plausible consequence, not a measured result; **N.V.** = not verified; **Not Tested** = no execution result is available.
 
 ## 1. Decision context and traceability
 
-ResearchLens AI is a Python and Streamlit application intended to help undergraduate/postgraduate students and early-stage researchers discover academic papers and explore concise summaries of available abstracts. The V1 runtime academic data source is the OpenAlex Works API. The summarisation task is to produce a concise, faithful summary from an available English abstract. The original abstract and source link remain visible so that users can verify the source themselves.
+ResearchLens is a Python and Streamlit application intended to help undergraduate/postgraduate students and early-stage researchers discover academic papers and explore concise summaries of available abstracts. The V1 runtime academic data source is the OpenAlex Works API. The summarisation task is to produce a concise, faithful summary from an available English abstract. The original abstract and source link remain visible so that users can verify the source themselves.
 
 Relevant Topic 2 requirements:
 - **FR1:** keyword-based academic search using OpenAlex.
@@ -100,7 +100,7 @@ Hard constraints are applied before execution. A pending performance threshold m
 | H2 | Required task and modality (FR4) | English text-to-text abstract summarisation | PASS — model card task matches | PASS — model card task matches | PASS — model card task matches |
 | H3 | Local access and NFR4 | Local pretrained weights; no application OpenAI API calls | Documented local route; actual load not tested | Documented local route; actual load not tested | Documented local route; actual load not tested |
 | H4 | Model licence / permitted access | Licence must be identified and reviewed before use | PASS at model-card level; retain licence notice and review terms | PASS at model-card level; retain licence notice and review terms | UNRESOLVED — licence verification required |
-| H5 | Mandatory task quality | At least 90% of scored summaries have no identified unsupported factual claims, aligned with NFR3 | UNRESOLVED (1/9 with no unsupported claim; mini-eval only) | UNRESOLVED (0/9 with no unsupported claim; mini-eval only) | Not Tested |
+| H5 | Mandatory task quality | At least 90% of scored summaries have no identified unsupported factual claims, aligned with NFR3 | PASS (9/9 with no unsupported claim; mini-eval only) | PASS (9/9 with no unsupported claim; mini-eval only) | Not Tested |
 | H6 | Operational response time | NFR1 applies to search, not model inference; record inference latency as a model-selection measure and set a practical target before acceptance | PASS (median 0.52 s vs proposed target 10.0 s) | PASS (median 0.70 s vs proposed target 10.0 s) | Not Tested |
 
 **Pre-evaluation shortlist:** A and B are the documentary shortlist for a synthetic-data run, subject to pinning the exact checkpoint revision and verifying the local environment. C is not eligible until its licence is verified. The model candidates are not yet accepted because the task-quality and runtime checks have not been run.
@@ -144,45 +144,45 @@ Report:
 
 ### 6.3 Execution status and results
 
-**Executed on 13 December 2026** (run `20261213T160205Z`) on the 10 synthetic items; Candidates A and B tested under identical generation settings. Candidate C was not run (licence N.V.). Results apply only to these synthetic examples and do not establish performance on real OpenAlex abstracts, nor satisfaction of NFR3 (needs >= 20 reviewed summaries).
+**Executed on 12 December 2026** (run `20261213T160205Z`) on the 10 synthetic items; Candidates A and B tested under identical generation settings. Candidate C was not run (licence N.V.). Results apply only to these synthetic examples and do not establish performance on real OpenAlex abstracts, nor satisfaction of NFR3 (needs >= 20 reviewed summaries).
 
 | Candidate | Attempted / completed / scored / errors | Quality (E01-E09) | Latency (successful calls) | Cost / TCO | Status |
 |---|---|---|---|---|---|
-| A - DistilBART | 10 / 10 / 2 / 0 (of 10 planned) | Mean 3.00/4 (n=1/9); no unsupported claim 1/9 planned (11%); E10 PASS | Median 0.52 s (n=9; min 0.44, max 0.85); setup 47.53 s | No per-token API charge (local). Colab compute-unit/$ cost N.V. | UNRESOLVED |
-| B - BART-large-CNN | 10 / 10 / 1 / 0 (of 10 planned) | Mean N.V./4 (n=0/9); no unsupported claim 0/9 planned (0%); E10 PASS | Median 0.70 s (n=9; min 0.57, max 0.98); setup 159.34 s | No per-token API charge (local). Colab compute-unit/$ cost N.V. | UNRESOLVED |
+| A - DistilBART | 10 / 10 / 10 / 0 (of 10 planned) | Mean 3.33/4 (n=9/9); no unsupported claim 9/9 planned (100%); E10 PASS | Median 0.52 s (n=9; min 0.44, max 0.85); setup 47.53 s | No per-token API charge (local). Colab compute-unit/$ cost N.V. | PASS |
+| B - BART-large-CNN | 10 / 10 / 10 / 0 (of 10 planned) | Mean 3.56/4 (n=9/9); no unsupported claim 9/9 planned (100%); E10 PASS | Median 0.70 s (n=9; min 0.57, max 0.98); setup 159.34 s | No per-token API charge (local). Colab compute-unit/$ cost N.V. | PASS |
 | C - PEGASUS-CNN/DailyMail | Not Tested | N.V. | N.V. | N.V. | Licence unresolved; not eligible (H4) |
 
 **Acceptance check** (stage-specific screening criteria from Section 6.2):
 
 | Check | Candidate A | Candidate B |
 |---|---|---|
-| Attempted / completed / scored / errors | 10 / 10 / 2 / 0 | 10 / 10 / 1 / 0 |
-| Mean score >= 3.0/4 (denominator 9) | 3.00 (n=1) -> UNRESOLVED | N.V. (n=0) -> UNRESOLVED |
-| H5: >= 90% with no unsupported claim (denominator 9 planned) | 1/9 -> UNRESOLVED | 0/9 -> UNRESOLVED |
+| Attempted / completed / scored / errors | 10 / 10 / 10 / 0 | 10 / 10 / 10 / 0 |
+| Mean score >= 3.0/4 (denominator 9) | 3.33 (n=9) -> PASS | 3.56 (n=9) -> PASS |
+| H5: >= 90% with no unsupported claim (denominator 9 planned) | 9/9 -> PASS | 9/9 -> PASS |
 | E10 missing-abstract guard | PASS | PASS |
 | H6: median latency <= 10.0 s (proposed target) | 0.52 s -> PASS | 0.70 s -> PASS |
-| Acceptance status | UNRESOLVED | UNRESOLVED |
+| Acceptance status | PASS | PASS |
 
-Scoring was done manually against the predefined rubric, blind to candidate and in shuffled order, by: TS. The scorer is also the project owner (limitation: no second reviewer; inter-rater agreement N.V.). E10 tests the application guard, not the neural model, so it does not discriminate between A and B.
+Scoring was done manually against the predefined rubric, blind to candidate and in shuffled order, by: TS, phone. The scorer is also the project owner (limitation: no second reviewer; inter-rater agreement N.V.). E10 tests the application guard, not the neural model, so it does not discriminate between A and B.
 
 **Errors:** none recorded. **Latency outliers (>3x median):** none.
 
 **Cost / TCO:** no per-token API charges (local inference). Compute: Google Colab, device `cuda` (Tesla T4). Total timed inference per candidate: A 4.93 s, B 6.47 s. Colab compute-unit/currency cost, storage and maintenance: N.V.
 
-**Quality by category (mean score, n scored):** A: {'general_research': (None, 0), 'limitations_and_negative_findings': (None, 0), 'technical_method': (3.0, 1)}; B: {'general_research': (None, 0), 'limitations_and_negative_findings': (None, 0), 'technical_method': (None, 0)}
+**Quality by category (mean score, n scored):** A: {'general_research': (3.33, 3), 'limitations_and_negative_findings': (3.33, 3), 'technical_method': (3.33, 3)}; B: {'general_research': (3.67, 3), 'limitations_and_negative_findings': (3.67, 3), 'technical_method': (3.33, 3)}
 
 **Failure / gap diagnosis**
 
 | Candidate | Item | Observed failure / gap | Smallest appropriate next intervention |
 |---|---|---|---|
-| - | - | None observed on scored items (does not imply production performance) | No intervention needed now |
+| A | E03 | score 2/4 | Review length/settings and input handling first; if persistent, compare other eligible candidate (MSDR 6.4/8). Reviewer to confirm gap type. |
 
 **Execution evidence and reproducibility**
 
 | Item | Evidence |
 |---|---|
 | Execution evidence run | `evaluation/week5_evaluation_results.csv` (per-item outputs, errors, latency, scores); `evaluation/week5_summary.json`; `evaluation/week5_run_manifest.json` |
-| Actual outcomes / errors / metrics | See table above; raw rows in the CSV (SHA-256 `d544f8e770977b77...`) |
+| Actual outcomes / errors / metrics | See table above; raw rows in the CSV (SHA-256 `0ca78ff63e295c78...`) |
 | Runner | `notebooks/week5_model_selection.ipynb` |
 | Reproducibility | Revisions pinned: A `a4f8f3ea90`, B `37f520fa92`; transformers 5.24.1, torch 2.14.1+cu130, Python 3.13.18; deterministic beam search; settings `{"do_sample": false, "early_stopping": true, "length_penalty": 2.0, "max_length": 100, "min_length": 30, "no_repeat_ngram_size": 3, "num_beams": 4}`; input file SHA-256 `a9b0819fa772afd8...`; latency boundary: tokenisation -> generate -> decode, excluding load and warm-up |
 | Existing evidence reused | Topic 2 requirements/ADRs; Topic 3 manifest `data/pipeline_v1/json/pipeline_manifest.json` (real data not used - Topic 4 HOLD) |
@@ -198,9 +198,9 @@ Scoring was done manually against the predefined rubric, blind to candidate and 
 
 ## 7. Selected model and trade-offs
 
-**Decision: HOLD - no tested candidate satisfies all stage-specific screening criteria (or results are unresolved). Not a final acceptance.**
+**Decision: PROVISIONAL preference: Candidate B (facebook/bart-large-cnn). Not a final acceptance.**
 
-No tested candidate met every stage-specific screening criterion, or results remain unresolved (see 6.3).
+On the 9 scored synthetic abstracts Candidate B achieved a mean of 3.56/4 with median latency 0.70 s; Candidate A achieved 3.33/4 with 0.52 s median latency (PASS). With n=9 and one scorer, small differences are not reliable evidence of a real quality gap.
 
 Trade-offs: the choice is for the prototype's model-selection stage only. NFR3 (>= 90% of >= 20 reviewed summaries without unsupported claims) is **not** demonstrated by a 9-summary synthetic mini-evaluation; Candidate C was not eligible (licence N.V.); real OpenAlex abstracts remain blocked by the Topic 4 HOLD; cost/TCO beyond local compute is N.V.; only one reviewer scored. The decision does not mean ResearchLens AI is production-ready. Revisit using the triggers in Section 9.
 
@@ -225,14 +225,14 @@ Trade-offs: the choice is for the prototype's model-selection stage only. NFR3 (
 
 ## 10. Decision version and evidence register
 
-**MSDR version:** 0.2  
-**Date:** 13 December 2026  
-**Owner:** Student project owner  
+**MSDR version:** 1
+**Date:** 12 December 2026  
+**Owner:** Mun Weng Yann  
 **Model revisions tested:** A `sshleifer/distilbart-cnn-12-6@a4f8f3ea906ed274767e9906dbaede7531d660ff`; B `facebook/bart-large-cnn@37f520fa929c961707657b28798b30c003dd100b`  
 **Reviewer:** N.V.
 
 Evidence used:
-1. Topic 2 requirements, evaluation criteria and architecture decisions for ResearchLens AI.
+1. Topic 2 requirements, evaluation criteria and architecture decisions for ResearchLens.
 2. Topic 3 `week3_data_inventory.md` and `week3_pipeline_decisions.md`.
 3. Topic 3 audited output `data/pipeline_v1/json/prepared_json.jsonl` and matching `data/pipeline_v1/json/pipeline_manifest.json`.
 4. Topic 4 audit findings: 20-record sample; 20/20 structural/consistency checks reported as passed; no duplicate OpenAlex IDs; 8/20 missing abstracts; timeliness and relevant permissions/data-handling items not verified at audit time.
