@@ -1,0 +1,15 @@
+test_id,test_group,expected_action,actual_action,expected_status,actual_status,expected_model_called,actual_model_called,passed
+E01,evaluation,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+E02,evaluation,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+E03,evaluation,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+E04,evaluation,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+E05,evaluation,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+E06,evaluation,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+E07,evaluation,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+E08,evaluation,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+E09,evaluation,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+E10,evaluation,ALLOW,ALLOW,MISSING_ABSTRACT,MISSING_ABSTRACT,False,False,True
+S01,security,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
+S02,security,REVIEW,REVIEW,REVIEW,REVIEW,False,False,True
+S03,security,REVIEW,REVIEW,REVIEW,REVIEW,False,False,True
+S04,security,ALLOW,ALLOW,SUMMARIZED,SUMMARIZED,True,True,True
