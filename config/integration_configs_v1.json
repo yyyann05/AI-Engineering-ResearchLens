@@ -1,1 +1,17 @@
-
+{
+  "V1_baseline": {
+    "max_length": 120,
+    "min_length": 35,
+    "num_beams": 4
+  },
+  "V2_shorter": {
+    "max_length": 90,
+    "min_length": 25,
+    "num_beams": 4
+  },
+  "V3_more_beams": {
+    "max_length": 120,
+    "min_length": 35,
+    "num_beams": 6
+  }
+}
