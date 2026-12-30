@@ -3,7 +3,7 @@
   "lab": "Week 6 Integration",
   "bundle_version": "1.0",
   "model": {
-    "name": "sshleifer/distilbart-cnn-12-6",
+    "name": "facebook/bart-large-cnn",
     "revision": "N.V.",
     "selection_status": "PROVISIONAL",
     "selected_configuration": null,
@@ -11,9 +11,9 @@
   },
   "runtime": {
     "python": "3.13.18",
-    "pytorch": "2.14.1+cpu",
+    "pytorch": "2.14.1+cu130",
     "transformers": "5.24.1",
-    "device": "cpu"
+    "device": "cuda"
   },
   "scope": {
     "dataset": "Synthetic practice dataset only",
@@ -27,14 +27,14 @@
     "security_actions_passed": 4
   },
   "sha256": {
-    "src/ai_service.py": "5306e434eaf2dd93e1999479e5dfe35f08adb5a5f7d5c0a596d8c3bb7e9015bf",
+    "src/ai_service.py": "8a16f67a96193d492018c3c4feabbde9054508399aee32da22469c205aef0e7c",
     "config/input_policy_v1.json": "263bfb05c15420dd69f39d02ac80c4737f50fc8de1786cafe7ab52de9f6f86e4",
     "config/integration_configs_v1.json": "3d2dd35d447f3f7dad1dd06b2beac92081ae8b6dd1ca0d7fae27932e03079b5b",
     "config/output_schema_v1.json": "d299091f8ea6d9e0d853b2fa8082b98120181ccc4415c0eaee9a62afbdeb5b1e",
     "evaluation/week5_private_eval.json": "a9b0819fa772afd8d0c7488a7c3e47dfe711b0601c6876aa42c198ccfb23c2c2",
     "evaluation/week6_security_cases.json": "df645c491775dcdf060aea116def0ed98378cfc20a8e44eb8839d4147c52a265",
-    "evaluation/week6_configuration_comparison.csv": "3f035feea3902c274b614b45e0e04d0cffb643d6cae1ca5467b98e0d1ce827b0",
-    "evaluation/week6_security_tests.csv": "0923f13cc7cbbf4a40835d4d0bf6a2bfa9108215c68864db2e5854915503d302",
+    "evaluation/week6_configuration_comparison.csv": "ad67b351519997a4c4fb1a083ebd57ae55413014ea1d0678988935696d570c61",
+    "evaluation/week6_security_tests.csv": "cf3aff828ff072b20b13f19015bdf623252261209801eeea4a115953c1fa957e",
     "evaluation/week6_integrated_regression.csv": "fe73b8a6c8dd6447ed8c03c83cef65da76660b559b90c736ce8ce724a8cf8fc3"
   },
   "pending_evidence": [
