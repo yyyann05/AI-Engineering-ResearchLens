@@ -1,0 +1,4 @@
+test_id,test,status,model_called,passed,execution_seconds,message
+T01,BART model unavailable,SUMMARIZED,False,True,0.0017,Extractive fallback summary generated.
+T02,BART generation failure,SUMMARIZED,True,True,,Extractive fallback summary generated.
+T03,Missing abstract guard,MISSING_ABSTRACT,False,True,,No usable abstract was provided; summarisation was skipped.
