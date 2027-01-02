@@ -1,0 +1,63 @@
+{
+  "project": "ResearchLens AI",
+  "lab": "Week 7 Enhancement",
+  "bundle_version": "1.0",
+  "parent_version": {
+    "implementation": "Week 6 V1",
+    "model": "facebook/bart-large-cnn",
+    "configuration": {
+      "max_length": 120,
+      "min_length": 35,
+      "num_beams": 4
+    }
+  },
+  "model_and_runtime": {
+    "model": "facebook/bart-large-cnn",
+    "revision": "37f520fa929c961707657b28798b30c003dd100b",
+    "device": "cuda",
+    "python": "3.13.18",
+    "pytorch": "2.14.1+cu130",
+    "transformers": "5.24.1"
+  },
+  "enhancement": {
+    "name": "Extractive fallback for BART unavailability or generation failure",
+    "configuration": {
+      "max_length": 120,
+      "min_length": 35,
+      "num_beams": 4
+    },
+    "source": "src/ai_service_v2.py"
+  },
+  "evaluation": {
+    "dataset": "Original 10 synthetic practice evaluation items",
+    "security_cases": 4,
+    "regression_cases": 14,
+    "enhancement_tests": 3,
+    "v2_summary": {
+      "successful_summaries": "9/10",
+      "mean_execution_seconds": 0.8174,
+      "median_execution_seconds": 0.7438,
+      "security_action_checks": "4/4",
+      "regression_checks": "14/14"
+    },
+    "manual_summary_scoring": "Not conducted; summary quality has not been independently assessed."
+  },
+  "data_scope": {
+    "synthetic_practice_data_only": true,
+    "openalex_live_data": "HOLD pending rights, licensing and privacy verification"
+  },
+  "sha256": {
+    "src/ai_service_v2.py": "67229066366d3dbeed316e5809436e8b398714c865e05300608aa1a45a8ec01e",
+    "evaluation/week7_enhancement_checks.csv": "35752a72b6e5ac70a44505b125c26661f3486403852276d486b7012f5b649be0",
+    "evaluation/week7_v2_evaluation_cases.csv": "55c779e3bb687839bdd6d7b84c9ecbdc136fa6f7a0a326390854ee3a674591fb",
+    "evaluation/week7_v2_security_tests.csv": "0cb97d694cf149ea1a007adf9f76da333d55dce5c7edd93e573848352d90ce34",
+    "evaluation/week7_v2_results.csv": "8cb90ba62f428c38bc489a10c70be91a30d3804fd5af1e645ae3f47f27837128",
+    "evaluation/week7_v1_v2_comparison.csv": "f034cac717053d57a1e372310181cb187bbf2e279d418a5c75b9c77933d486f1"
+  },
+  "limitations": [
+    "The extractive fallback is frequency-based and may omit important context.",
+    "Pattern-based instruction screening is limited and is not comprehensive prompt-injection protection.",
+    "The original 10 evaluation items are development comparison evidence, not independent final validation.",
+    "Manual summary-quality scoring remains pending until completed by a reviewer."
+  ]
+}
